@@ -1,0 +1,73 @@
+/* WineGrade design tokens: deep burgundy on warm milk, muted gold accents, graphite type. */
+
+:root {
+  /* Palette */
+  --wine-950: #1c0a0e;
+  --wine-900: #2a0e14;
+  --wine-800: #3f121c;
+  --wine-700: #561826;
+  --burgundy: #6e1e2d;
+  --burgundy-600: #852639;
+  --burgundy-soft: #a24a58;
+
+  --milk: #faf6ef;
+  --cream: #f3ebdd;
+  --cream-deep: #e8dcc8;
+  --paper: #fffdf9;
+
+  --gold: #b08d57;
+  --gold-soft: #d8c39c;
+  --gold-deep: #8a6b3a;
+
+  --ink: #1f1a1a;
+  --graphite: #3a3434;
+  --stone: #6f6662;
+  --stone-light: #9a908a;
+  --line: rgb(31 26 26 / 0.12);
+  --line-strong: rgb(31 26 26 / 0.22);
+  --line-light: rgb(255 253 249 / 0.18);
+
+  --success: #3f6b4a;
+  --success-bg: #e6efe5;
+  --warning: #8a6116;
+  --warning-bg: #f5ead2;
+  --danger: #9b2335;
+  --danger-bg: #f6e2e2;
+  --info: #3d5a73;
+  --info-bg: #e3eaef;
+
+  /* Type */
+  --serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  --fs-xl: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --fs-2xl: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);
+  --fs-display: clamp(3rem, 1.6rem + 5.6vw, 7rem);
+
+  /* Space and shape */
+  --container: 1600px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section: clamp(72px, 10vw, 150px);
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --header-h: 76px;
+
+  --shadow-soft: 0 1px 2px rgb(42 14 20 / 0.04), 0 8px 24px -12px rgb(42 14 20 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(42 14 20 / 0.05), 0 22px 44px -22px rgb(42 14 20 / 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.35s;
+
+  /* Wine type accents (set per block by themeStyle) */
+  --type-accent: var(--burgundy);
+  --type-tint: var(--cream);
+}
