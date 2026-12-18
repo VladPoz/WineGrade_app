@@ -241,10 +241,11 @@
 }
 
 .popular__lead-art .bottle {
-  height: 100%;
+  height: 75%;
   width: auto;
   filter: drop-shadow(0 24px 22px rgb(42 14 20 / 0.28));
   transition: transform 0.8s var(--ease-out);
+  position: absolute;
 }
 
 .popular__lead-link:hover .bottle {

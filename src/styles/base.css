@@ -193,7 +193,7 @@ code {
   color: var(--wine-800);
 }
 
-.drop-cap::first-letter {
+.drop-cap__letter {
   float: left;
   margin: 0.06em 0.12em 0 0;
   font-family: var(--serif);

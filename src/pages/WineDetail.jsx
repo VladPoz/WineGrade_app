@@ -187,7 +187,7 @@ export default function WineDetail() {
       <section className="wine-body">
         <Reveal className="wine-body__story">
           <p className="eyebrow">О вине</p>
-          <p className="drop-cap">{wine.description || `${wine.name} — ${String(wineTypeLabel(wine.wine_type)).toLowerCase()} вино: ${origin}, урожай ${wine.production_year} года.`}</p>
+          <p>{wine.description || `${wine.name} — ${String(wineTypeLabel(wine.wine_type)).toLowerCase()} вино: ${origin}, урожай ${wine.production_year} года.`}</p>
         </Reveal>
 
         <Reveal as="dl" className="spec-table" delay={80}>

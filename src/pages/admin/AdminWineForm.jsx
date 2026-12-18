@@ -45,6 +45,8 @@ export default function AdminWineForm() {
   const [loadError, setLoadError] = useState(null)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  // The chosen file and its object URL for the preview; the URL is released when the choice changes.
+  const [photo, setPhoto] = useState(null)
 
   useEffect(() => {
     if (!editing) return
@@ -53,6 +55,8 @@ export default function AdminWineForm() {
       .then((response) => setForm(fromWine(response.data)))
       .catch(setLoadError)
   }, [id, editing])
+
+  useEffect(() => () => photo && URL.revokeObjectURL(photo.url), [photo])
 
   if (loadError) return <ErrorState error={loadError} />
   if (!form) return <Loader />
@@ -64,14 +68,21 @@ export default function AdminWineForm() {
     event.preventDefault()
     setBusy(true)
     setError(null)
-    const body = {
-      ...form,
-      description: form.description.trim() || null,
-      region: form.region.trim() || null,
-      image: form.image.trim() || null,
-      production_year: Number(form.production_year),
-      alcohol_percentage: Number(form.alcohol_percentage),
+    // Multipart so the photo can travel with the fields. Empty text becomes null on the server.
+    const body = new FormData()
+    const fields = {
+      name: form.name,
+      description: form.description.trim(),
+      producer: form.producer,
+      country: form.country,
+      region: form.region.trim(),
+      production_year: form.production_year,
+      wine_type: form.wine_type,
+      grape_variety: form.grape_variety,
+      alcohol_percentage: form.alcohol_percentage,
     }
+    Object.entries(fields).forEach(([key, value]) => body.append(key, value ?? ''))
+    if (photo) body.append('image', photo.file)
     try {
       const response = editing ? await admin.updateWine(id, body) : await admin.createWine(body)
       const wine = response.data
@@ -140,8 +151,11 @@ export default function AdminWineForm() {
                 <input type="number" min="0" max="100" step="0.1" value={form.alcohol_percentage} onChange={set('alcohol_percentage')} required />
               </Field>
             </div>
-            <Field label="Ссылка на фото бутылки" hint="Необязательно: без фото бутылка рисуется по типу вина" error={error?.field('image')}>
-              <input type="url" value={form.image} onChange={set('image')} maxLength={2048} placeholder="https://…" />
+            <Field label="Фото бутылки" hint="Необязательно: без фото бутылка рисуется по типу вина" error={error?.field('image')}>
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" onChange={(event) => {
+                const file = event.target.files[0]
+                setPhoto(file ? { file, url: URL.createObjectURL(file) } : null)
+              }} />
             </Field>
             <Field label="Описание" error={error?.field('description')} className="form-grid__wide">
               <textarea rows={4} value={form.description} onChange={set('description')} maxLength={5000} />
@@ -157,7 +171,7 @@ export default function AdminWineForm() {
                 producer: form.producer || 'WineGrade',
                 production_year: form.production_year,
                 grape_variety: form.grape_variety,
-                image: form.image.trim() || null,
+                image: photo?.url ?? (form.image || null),
               }}
               theme={theme}
             />

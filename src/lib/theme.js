@@ -1,4 +1,4 @@
-// Muted, editorial accents per wine type. Bottles are drawn in SVG with these palettes.
+// Muted, editorial accents per wine type. The bottle palette tints the placeholder for wines without a photo.
 const THEMES = {
   red: {
     key: 'red',

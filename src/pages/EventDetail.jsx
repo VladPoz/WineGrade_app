@@ -141,6 +141,18 @@ function BookingPanel({ event, booking }) {
   )
 }
 
+// Split off the first letter (plus any leading punctuation) so the drop cap is the same on every text.
+const DROP_CAP = /^(\P{L}*\p{L})([\s\S]*)$/u
+
+function dropCap(text) {
+  const [rest] = text.match(DROP_CAP) ?? ['', '', text]
+  return (
+    <p className="drop-cap">
+      {rest}
+    </p>
+  )
+}
+
 export function EventView({ event }) {
   const booking = useActiveBooking(event.id)
 
@@ -168,7 +180,7 @@ export function EventView({ event }) {
         <div className="event-layout__main">
           {event.description && (
             <Reveal as="section" className="event-intro">
-              <p className="drop-cap">{event.description}</p>
+              {dropCap(event.description)}
             </Reveal>
           )}
 

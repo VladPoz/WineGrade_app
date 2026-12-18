@@ -2,7 +2,7 @@ import axios from 'axios'
 
 const TOKEN_KEY = 'vinograde.token'
 
-export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api'
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000/api'
 
 export const tokenStorage = {
   get: () => localStorage.getItem(TOKEN_KEY),
@@ -76,6 +76,8 @@ const TRANSLATIONS = {
 
 const PATTERNS = [
   [/^The (.+) field is required\.$/, () => 'Заполните обязательные поля.'],
+  [/^The image field must be an image\.$/, () => 'Загрузите фото в формате JPEG, PNG, WebP, GIF или BMP.'],
+  [/^The image field must not be greater than \d+ kilobytes\.$/, () => 'Фото должно быть не больше 5 МБ.'],
   [/^The email has already been taken\.$/, () => 'Этот email уже зарегистрирован. Попробуйте войти.'],
   [/^The login has already been taken\.$/, () => 'Этот логин уже занят.'],
   [/^The (.+) has already been taken\.$/, () => 'Такое значение уже занято.'],
